@@ -25,8 +25,8 @@ Pré-requisitos: Node.js 18+ e MySQL.
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/NathanCastiglio/api-pedidos-produtos.git
-cd api-pedidos-produtos
+git clone https://github.com/NathanCastiglio/trabalhodaspi.git
+cd trabalhodaspi
 
 # 2. Instale as dependências
 npm install
