@@ -1,19 +1,26 @@
 {
-  "name": "trabalhodaspi",
+  "name": "api-pedidos-produtos",
   "version": "1.0.0",
-  "description": "",
+  "description": "API REST de pedidos, produtos, clientes e categorias com Node.js, Express e MySQL",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "api",
+    "rest",
+    "express",
+    "mysql",
+    "nodejs"
+  ],
+  "author": "Nathan Castiglio",
+  "license": "MIT",
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
     "express": "^5.2.1",
-    "mysql": "^2.18.1",
     "mysql2": "^3.22.4"
   }
 }

@@ -1,4 +1,4 @@
-console.log('ARQUIVO CERTO CARREGADO');
+require('dotenv').config();
 
 const express = require('express');
 const mysql = require('mysql2');
@@ -10,10 +10,10 @@ app.use(cors());
 app.use(express.json());
 
 const conexao = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '',
-    database: 'bd_dsapi'
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'bd_dsapi'
 });
 
 conexao.connect((erro) => {
@@ -27,12 +27,14 @@ conexao.connect((erro) => {
 
 app.get('/', (req, res) => {
     res.json({
-        mensagem: 'API funcionando NOVA'
+        mensagem: 'API funcionando'
     });
 });
 
-app.listen(3000, () => {
-    console.log('Servidor rodando na porta 3000');
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`);
 });
 
 app.get('/categorias', (req, res) => {
@@ -49,8 +51,6 @@ app.get('/categorias', (req, res) => {
 
 
 app.post('/categorias', (req, res) => {
-    console.log(req.body);
-
     const { nome } = req.body;
 
     const sql = 'INSERT INTO categorias (nome) VALUES (?)';
